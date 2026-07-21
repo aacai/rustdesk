@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/FloatingWindowService.kt
 package zhiqiu.rd.app
+========
+package com.carriez.flutter_hbbx
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/FloatingWindowService.kt
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -313,7 +317,11 @@ class FloatingWindowService : Service(), View.OnTouchListener {
          val idStopService = 2
          val hideStopService = FFI.getBuildinOption("hide-stop-service") == "Y" ||
              FFI.getLocalOption("family-hide-stop-service") == "Y" ||
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/FloatingWindowService.kt
              FFI.getLocalOption("family-hide-stop-service") == "Y"
+========
+             FamilyMqttPolicy.getPolicy(applicationContext).optBoolean("hideStopService", false)
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/FloatingWindowService.kt
          if (!hideStopService) {
              popupMenu.menu.add(0, idStopService, 0, translate("Stop service"))
          }

@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/InputService.kt
 package zhiqiu.rd.app
+========
+package com.carriez.flutter_hbbx
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/InputService.kt
 
 /**
  * Handle remote input and dispatch android gesture
@@ -79,6 +83,7 @@ class InputService : AccessibilityService() {
             get() = ctx != null
         /** Interval for accessibility-based MainService keepalive. */
         private const val KEEP_ALIVE_INTERVAL_MS = 60_000L
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/InputService.kt
         private const val KEEP_ALIVE_INTERVAL_DISCONNECTED_MS = 15_000L  // Faster retry when MQTT disconnected
         private const val EVENT_REVIVE_THROTTLE_MS = 30_000L
         private var mqttDisconnected = false
@@ -88,6 +93,9 @@ class InputService : AccessibilityService() {
             mqttDisconnected = !connected
             Log.d("input service", "MQTT status updated: connected=$connected, mqttDisconnected=$mqttDisconnected")
         }
+========
+        private const val EVENT_REVIVE_THROTTLE_MS = 30_000L
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/InputService.kt
     }
 
     private fun notifyInputState() {
@@ -113,6 +121,7 @@ class InputService : AccessibilityService() {
                     Log.i(logTag, "accessibility keepalive: revive MainService")
                     ServiceWatchdog.reviveMainService(applicationContext)
                 }
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/InputService.kt
                 // Check MQTT connection and trigger reconnect if needed
                 if (mqttDisconnected) {
                     Log.i(logTag, "accessibility keepalive: trigger MQTT reconnect")
@@ -124,6 +133,12 @@ class InputService : AccessibilityService() {
             // Adaptive interval: 15s when disconnected, 60s when connected
             val interval = if (mqttDisconnected) KEEP_ALIVE_INTERVAL_DISCONNECTED_MS else KEEP_ALIVE_INTERVAL_MS
             keepAliveHandler.postDelayed(this, interval)
+========
+            } catch (e: Exception) {
+                Log.w(logTag, "accessibility keepalive failed", e)
+            }
+            keepAliveHandler.postDelayed(this, KEEP_ALIVE_INTERVAL_MS)
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/InputService.kt
         }
     }
     private var leftIsDown = false

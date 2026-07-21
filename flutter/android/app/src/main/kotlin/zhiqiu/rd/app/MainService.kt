@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/MainService.kt
 package zhiqiu.rd.app
+========
+package com.carriez.flutter_hbbx
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/MainService.kt
 
 import ffi.FFI
 
@@ -276,11 +280,20 @@ class MainService : Service() {
         val homePath = applicationContext.getExternalFilesDir(null)?.absolutePath
             ?: applicationContext.filesDir.absolutePath
         FFI.startServer(configPath, homePath, "")
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/MainService.kt
         FFI.setInputServiceOpen(InputService.isOpen)
+========
+        // FFI ready: push MQTT grant whitelist into Rust connection layer
+        FamilyMqttPolicy.syncGrantsToRust(applicationContext)
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/MainService.kt
 
         createForegroundNotification()
         ServiceWatchdog.enable(applicationContext)
         ServiceWatchdog.schedule(applicationContext)
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/MainService.kt
+========
+        RemoteMqttManager.start(applicationContext)
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/MainService.kt
     }
 
     override fun onDestroy() {

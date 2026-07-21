@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/common.kt
 package zhiqiu.rd.app
+========
+package com.carriez.flutter_hbbx
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/common.kt
 
 import android.Manifest.permission.*
 import android.annotation.SuppressLint

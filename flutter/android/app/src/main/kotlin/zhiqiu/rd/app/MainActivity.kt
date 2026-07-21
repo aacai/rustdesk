@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/MainActivity.kt
 package zhiqiu.rd.app
+========
+package com.carriez.flutter_hbbx
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/MainActivity.kt
 
 /**
  * Handle events from flutter
@@ -718,6 +722,7 @@ class MainActivity : FlutterActivity() {
                 "on_voice_call_closed" -> {
                     onVoiceCallClosed()
                 }
+<<<<<<<< HEAD:flutter/android/app/src/main/kotlin/zhiqiu/rd/app/MainActivity.kt
                 "start_mqtt_foreground" -> {
                     MqttForegroundService.start(context)
                     result.success(true)
@@ -795,6 +800,18 @@ class MainActivity : FlutterActivity() {
                 "copy_display_toggle_dex" -> {
                     val success = copyDisplayToggleDex()
                     result.success(success)
+========
+                "get_family_mqtt_policy" -> {
+                    val policy = FamilyMqttPolicy.getPolicy(context)
+                    val out = HashMap<String, Any?>()
+                    val keys = policy.keys()
+                    while (keys.hasNext()) {
+                        val k = keys.next()
+                        val v = policy.get(k)
+                        out[k] = if (v === org.json.JSONObject.NULL) null else v
+                    }
+                    result.success(out)
+>>>>>>>> 82740733b (feat(android): 新增家庭监控MQTT相关功能与安卓端优化):flutter/android/app/src/main/kotlin/com/carriez/flutter_hbbx/MainActivity.kt
                 }
                 else -> {
                     result.error("-1", "No such method", null)
