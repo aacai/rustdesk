@@ -324,7 +324,7 @@ diff --git a/flutter/pubspec.lock b/flutter/pubspec.lock
    video_player_avfoundation:
      dependency: transitive
      description:
-@@ -1562,10 +1549,10 @@
+@@ -1562,18 +1549,18 @@
      dependency: transitive
      description:
        name: vm_service
@@ -339,7 +339,43 @@ diff --git a/flutter/pubspec.lock b/flutter/pubspec.lock
    wakelock_plus:
      dependency: "direct main"
      description:
-@@ -1610,10 +1597,10 @@
+       name: wakelock_plus
+-      sha256: "104d94837bb28c735894dcd592877e990149c380e6358b00c04398ca1426eed4"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.2.1"
++      sha256: "f268ca2116db22e57577fb99d52515a24bdc1d570f12ac18bb762361d43b043d"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.1.4"
+   wakelock_plus_platform_interface:
+     dependency: transitive
+     description:
+@@ -1594,26 +1581,26 @@
+     dependency: transitive
+     description:
+       name: web
+-      sha256: "97da13628db363c635202ad97068d47c5b8aa555808e7a9411963c533b449b27"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "0.5.1"
++      sha256: "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a"
++      url: "https://pub.dev"
++    source: hosted
++    version: "1.1.1"
+   web_socket_channel:
+     dependency: transitive
+     description:
+       name: web_socket_channel
+-      sha256: "58c6666b342a38816b2e7e50ed0f1e261959630becd4c879c4f26bfa14aa5a42"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "2.4.5"
++      sha256: "d88238e5eac9a42bb43ca4e721edba3c08c6354d4a53063afaa568516217621b"
++      url: "https://pub.dev"
++    source: hosted
++    version: "2.4.0"
+   win32:
      dependency: "direct main"
      description:
        name: win32
@@ -352,6 +388,21 @@ diff --git a/flutter/pubspec.lock b/flutter/pubspec.lock
 +    source: hosted
 +    version: "5.5.4"
    win32_registry:
+     dependency: transitive
+     description:
+@@ -1725,10 +1712,10 @@
+     dependency: "direct main"
+     description:
+       name: mqtt_client
+-      sha256: "37aae360fac0b3322cb37267696c1535e1ad2984a13064d877273ffe4b16ca7a"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "10.5.1"
++      sha256: "930a951a748a3feacd57bde9a608740c724f7afb0e1be1ef56f3e1fe9f689cf9"
++      url: "https://pub.dev"
++    source: hosted
++    version: "10.3.0"
+   universal_html:
      dependency: transitive
      description:
 @@ -1746,5 +1733,5 @@
